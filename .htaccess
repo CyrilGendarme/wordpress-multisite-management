@@ -1,0 +1,12 @@
+# Exemple for domain belgae.be
+
+# Redirect HTTP to HTTPS and non-www to www
+RewriteCond %{HTTPS} off
+RewriteCond %{HTTP:X-Forwarded-SSL} !on
+RewriteCond %{HTTP_HOST} ^belgae\.be$ [OR]
+RewriteCond %{HTTP_HOST} ^www\.belgae\.be$
+RewriteRule ^/?$ "https://www.belgae.be/" [R=301,L]
+
+# Redirect bare domain to www
+RewriteCond %{HTTP_HOST} ^belgae\.be$ [NC]
+RewriteRule ^(.*)$ https://www.belgae.be/$1 [R=301,L]
